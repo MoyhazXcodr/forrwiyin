@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Wiyin — Dari Rehan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Rounded Cute Display) & Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF9',
+                        cocoa: '#4A3F42',
+                        cocoaLight: '#7D6E72',
+                        blush: '#FF9EB5',
+                        blushSoft: '#FFE8EE',
+                        blushBorder: '#FFD1DD',
+                        butter: '#FFF4CC',
+                        butterDark: '#E6B84C',
+                        lavender: '#EFE8FF',
+                        lavenderDark: '#9A82D9',
+                        mint: '#E5F7F0',
+                        mintDark: '#57B894'
+                    },
+                    fontFamily: {
+                        cute: ['"Fredoka"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang titik-titik pastel halus */
+        body {
+            background-color: #FFFDF9;
+            background-image: radial-gradient(#FFD6E0 1.4px, transparent 1.4px);
+            background-size: 26px 26px;
+        }
+
+        /* Animasi melayang lembut untuk ilustrasi & dekorasi */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseSparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+            50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+        }
+        .animate-sparkle {
+            animation: pulseSparkle 2.4s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-6deg) scale(1.04); }
+            50% { transform: rotate(6deg) scale(1.04); }
+            75% { transform: rotate(-3deg) scale(1.02); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* Tombol empuk (Squishy tactile feel) */
+        .btn-squishy {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+        }
+        .btn-squishy:hover {
+            transform: translateY(-2px);
+        }
+        .btn-squishy:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* Kartu menggemaskan dengan efek bayangan lembut */
+        .cute-card {
+            border-radius: 28px;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+        }
+        .cute-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Partikel konfeti mini saat klik interaktif */
+        .mini-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: burstOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burstOut {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body class="text-cocoa font-sans antialiased selection:bg-blushSoft selection:text-cocoa overflow-x-hidden">
+
+    <!-- Navbar Kapsul Menggemaskan -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4">
+        <div class="max-w-3xl mx-auto bg-white/90 backdrop-blur-md border-2 border-blushBorder/80 rounded-full px-5 py-2.5 shadow-[0_8px_24px_-6px_rgba(255,158,181,0.22)] flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 font-cute font-semibold text-base text-cocoa">
+                <!-- Mini Bear-Heart Icon -->
+                <svg class="w-6 h-6 text-blush" viewBox="0 0 32 32" fill="none">
+                    <circle cx="9" cy="9" r="4" fill="#FFD1DD"/>
+                    <circle cx="23" cy="9" r="4" fill="#FFD1DD"/>
+                    <rect x="6" y="8" width="20" height="17" rx="8.5" fill="#FF9EB5"/>
+                    <circle cx="12.5" cy="15.5" r="1.4" fill="#4A3F42"/>
+                    <circle cx="19.5" cy="15.5" r="1.4" fill="#4A3F42"/>
+                    <ellipse cx="16" cy="18" rx="2.5" ry="1.8" fill="#FFFDF9"/>
+                    <circle cx="16" cy="17.5" r="1" fill="#4A3F42"/>
+                </svg>
+                <span>Wiyin & Rehan</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-cocoaLight">
+                <a href="#gemesin" class="hover:text-blush transition-colors">Kenapa Wiyin?</a>
+                <a href="#kapsul" class="hover:text-blush transition-colors">Kapsul Pesan</a>
+                <a href="#stiker" class="hover:text-blush transition-colors">Stiker Suka</a>
+                <a href="#nitip" class="hover:text-blush transition-colors">Titip Pesan</a>
+            </nav>
+
+            <!-- Tombol Efek Suara Pop (Optional Cute Chime) -->
+            <button onclick="toggleSound(event)" id="sound-toggle" title="Efek suara gemas" class="btn-squishy flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blushSoft text-cocoa text-xs font-semibold border border-blushBorder">
+                <svg id="sound-icon-on" class="w-3.5 h-3.5 text-blush" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+                <svg id="sound-icon-off" class="w-3.5 h-3.5 text-cocoaLight hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+                <span id="sound-label">Pop: On</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-5 pt-28 pb-16 relative">
+        <div class="max-w-xl mx-auto space-y-6 opacity-0 translate-y-4 transition-all duration-700 ease-out" id="hero-content">
+            
+            <!-- Badge Imut -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-butter border-2 border-butterDark/30 text-xs font-cute font-medium text-cocoa shadow-sm">
+                <svg class="w-4 h-4 text-butterDark animate-sparkle" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                </svg>
+                <span>Special space for Wiyin</span>
+            </div>
+
+            <!-- Ilustrasi SVG Maskot Amplop Beruang Lucu -->
+            <div class="flex justify-center py-2">
+                <div onclick="burstSparkles(event); playPop(520);" class="cursor-pointer animate-float relative group" title="Klik aku!">
+                    <svg class="w-40 h-36 sm:w-44 sm:h-40 drop-shadow-[0_10px_18px_rgba(255,158,181,0.28)]" viewBox="0 0 180 160" fill="none">
+                        <!-- Bintang dekorasi sekitar -->
+                        <path class="animate-sparkle" d="M24 34L26.5 41.5L34 44L26.5 46.5L24 54L21.5 46.5L14 44L21.5 41.5L24 34Z" fill="#FFD166"/>
+                        <path class="animate-sparkle" style="animation-delay: 0.8s;" d="M156 28L158 34L164 36L158 38L156 44L154 38L148 36L154 34L156 28Z" fill="#FF9EB5"/>
+                        <circle cx="152" cy="118" r="4" fill="#CDB4DB"/>
+                        <circle cx="28" cy="112" r="3.5" fill="#A8E6CF"/>
+
+                        <!-- Telinga Beruang di balik amplop -->
+                        <circle cx="62" cy="48" r="16" fill="#FFD1DD" stroke="#4A3F42" stroke-width="3"/>
+                        <circle cx="62" cy="48" r="8" fill="#FF9EB5"/>
+                        <circle cx="118" cy="48" r="16" fill="#FFD1DD" stroke="#4A3F42" stroke-width="3"/>
+                        <circle cx="118" cy="48" r="8" fill="#FF9EB5"/>
+
+                        <!-- Kertas Surat Menyembul -->
+                        <rect x="52" y="38" width="76" height="58" rx="14" fill="#FFFDF9" stroke="#4A3F42" stroke-width="3"/>
+                        <!-- Wajah Imut di Kertas -->
+                        <circle cx="77" cy="60" r="3" fill="#4A3F42"/>
+                        <circle cx="103" cy="60" r="3" fill="#4A3F42"/>
+                        <!-- Pipi Merona -->
+                        <ellipse cx="69" cy="66" rx="5" ry="3" fill="#FFB3C6"/>
+                        <ellipse cx="111" cy="66" rx="5" ry="3" fill="#FFB3C6"/>
+                        <!-- Senyum Kucing/Beruang -->
+                        <path d="M85 65C85 67.5 87.5 68.5 90 66.5C92.5 68.5 95 67.5 95 65" stroke="#4A3F42" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- Badan Amplop Pastel -->
+                        <rect x="36" y="72" width="108" height="68" rx="18" fill="#FFE8EE" stroke="#4A3F42" stroke-width="3"/>
+                        <path d="M38 78L90 112L142 78" stroke="#4A3F42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Segel Hati di Tengah Amplop -->
+                        <path d="M90 118C90 118 76 109 76 100.5C76 96.5 79.2 93.5 83 93.5C86 93.5 88.5 95.3 90 97.5C91.5 95.3 94 93.5 97 93.5C100.8 93.5 104 96.5 104 100.5C104 109 90 118 90 118Z" fill="#FF85A1" stroke="#4A3F42" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="block text-[11px] font-medium text-cocoaLight/80 mt-1 group-hover:text-blush transition-colors">(coba tap amplopnya!)</span>
+                </div>
+            </div>
+
+            <h1 class="font-cute text-4xl sm:text-6xl font-semibold leading-tight text-cocoa">
+                Hai, <span class="text-blush underline decoration-wavy decoration-butterDark/70 underline-offset-8">Wiyin!</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-cocoaLight leading-relaxed max-w-md mx-auto bg-white/80 backdrop-blur-sm px-6 py-4 rounded-3xl border border-blushBorder/60 shadow-sm">
+                Tempat kecil ini dibikin khusus sama <strong class="font-semibold text-cocoa">Rehan</strong> buat kamu. Nggak ada gombalan aneh-aneh kok, cuma pengen bilang makasih udah bikin hari-hari terasa jauh lebih adem.
+            </p>
+
+            <div class="pt-2">
+                <a href="#gemesin" onclick="playPop(440)" class="btn-squishy inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-blush text-white font-cute font-medium text-base shadow-[0_6px_0_#E07A94] hover:bg-[#ff8da8]">
+                    <span>Buka Pelan-Pelan</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Kenapa Wiyin Gemesin? (4 Kartu Pastel Interaktif) -->
+    <section id="gemesin" class="py-20 px-5 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-lavender text-lavenderDark font-cute text-xs font-medium mb-2">
+                01 • Catatan Kecil
+            </span>
+            <h2 class="font-cute text-3xl sm:text-4xl font-semibold text-cocoa">Kenapa Wiyin Gemesin?</h2>
+            <p class="text-xs sm:text-sm text-cocoaLight mt-2">Tap masing-masing kartu di bawah buat buka isinya ya, Yin.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Kartu 1: Blush Pink -->
+            <div onclick="flipCuteCard(this, event)" class="cute-card cursor-pointer bg-blushSoft/70 border-2 border-blushBorder p-6 sm:p-7 shadow-[0_8px_20px_-6px_rgba(255,158,181,0.2)] flex flex-col justify-between min-h-[195px]">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <!-- Doodle SVG: Sparkle Smile -->
+                        <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-blushBorder shadow-xs">
+                            <svg class="w-6 h-6 text-blush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="9" fill="#FFE8EE"/>
+                                <path d="M8.5 10C8.5 9.2 9.2 8.8 9.8 9.2" stroke-linecap="round"/>
+                                <path d="M14.2 9.2C14.8 8.8 15.5 9.2 15.5 10" stroke-linecap="round"/>
+                                <path d="M9 14.5C10 16 14 16 15 14.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="card-badge text-[11px] font-cute font-medium px-3 py-1 rounded-full bg-white text-blush border border-blushBorder">Tap aku</span>
+                    </div>
+                    <h3 class="font-cute text-xl font-medium text-cocoa">Cara ketawanya yang nular</h3>
+                    <p class="card-short text-sm text-cocoaLight mt-1.5">Sesimpel denger kamu ketawa lepas aja...</p>
+                    <p class="card-detail hidden text-sm text-cocoa mt-2 pt-2.5 border-t border-blushBorder/80 leading-relaxed">
+                        Sesimpel denger kamu ketawa atau cerita hal random, mood Rehan yang tadinya capek langsung naik lagi. Beneran senular itu energi positifnya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kartu 2: Butter Yellow -->
+            <div onclick="flipCuteCard(this, event)" class="cute-card cursor-pointer bg-butter/75 border-2 border-butterDark/40 p-6 sm:p-7 shadow-[0_8px_20px_-6px_rgba(230,184,76,0.18)] flex flex-col justify-between min-h-[195px]">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <!-- Doodle SVG: Matcha / Coffee Cup -->
+                        <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-butterDark/40 shadow-xs">
+                            <svg class="w-6 h-6 text-butterDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M5 9H16V15C16 17.7614 13.7614 20 11 20H10C7.23858 20 5 17.7614 5 15V9Z" fill="#FFF4CC"/>
+                                <path d="M16 11H18C19.1046 11 20 11.8954 20 13C20 14.1046 19.1046 15 18 15H16" stroke-linecap="round"/>
+                                <path d="M8.5 5.5C8.5 4.5 9.5 4.5 9.5 3.5" stroke-linecap="round"/>
+                                <path d="M12.5 5.5C12.5 4.5 13.5 4.5 13.5 3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="card-badge text-[11px] font-cute font-medium px-3 py-1 rounded-full bg-white text-butterDark border border-butterDark/40">Tap aku</span>
+                    </div>
+                    <h3 class="font-cute text-xl font-medium text-cocoa">Perhatian-perhatian kecilnya</h3>
+                    <p class="card-short text-sm text-cocoaLight mt-1.5">Hal-hal sepele yang sering kamu lakuin...</p>
+                    <p class="card-detail hidden text-sm text-cocoa mt-2 pt-2.5 border-t border-butterDark/30 leading-relaxed">
+                        Kayak ngingetin jangan telat makan, nanyain udah nyampe rumah atau belum, atau sekadar kirim pap random. Hal kecil gitu selalu bikin ngerasa diperhatiin.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Soft Lavender -->
+            <div onclick="flipCuteCard(this, event)" class="cute-card cursor-pointer bg-lavender/75 border-2 border-lavenderDark/35 p-6 sm:p-7 shadow-[0_8px_20px_-6px_rgba(154,130,217,0.18)] flex flex-col justify-between min-h-[195px]">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <!-- Doodle SVG: Cozy Cloud -->
+                        <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-lavenderDark/35 shadow-xs">
+                            <svg class="w-6 h-6 text-lavenderDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M7 18H17.5C19.433 18 21 16.433 21 14.5C21 12.668 19.592 11.165 17.8 11.013C17.36 8.174 14.906 6 11.95 6C8.664 6 6 8.664 6 11.95C6 12.148 6.01 12.344 6.029 12.537C4.316 12.968 3 14.517 3 16.364C3 17.268 3.732 18 4.636 18H7Z" fill="#EFE8FF"/>
+                            </svg>
+                        </div>
+                        <span class="card-badge text-[11px] font-cute font-medium px-3 py-1 rounded-full bg-white text-lavenderDark border border-lavenderDark/35">Tap aku</span>
+                    </div>
+                    <h3 class="font-cute text-xl font-medium text-cocoa">Bikin hari yang ramai jadi adem</h3>
+                    <p class="card-short text-sm text-cocoaLight mt-1.5">Kalau kepala lagi penuh sama kerjaan atau tugas...</p>
+                    <p class="card-detail hidden text-sm text-cocoa mt-2 pt-2.5 border-t border-lavenderDark/25 leading-relaxed">
+                        Ngobrol sama Wiyin tuh rasanya kayak pulang ke tempat yang tenang. Nggak ribet, nggak banyak tuntutan, nyaman aja bawaannya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kartu 4: Soft Mint -->
+            <div onclick="flipCuteCard(this, event)" class="cute-card cursor-pointer bg-mint/80 border-2 border-mintDark/35 p-6 sm:p-7 shadow-[0_8px_20px_-6px_rgba(87,184,148,0.18)] flex flex-col justify-between min-h-[195px]">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <!-- Doodle SVG: Cute Clover / Sprout -->
+                        <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-mintDark/35 shadow-xs">
+                            <svg class="w-6 h-6 text-mintDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 20V11" stroke-linecap="round"/>
+                                <path d="M12 11C12 7.5 15.5 5 19 6C19 9.5 16.5 12 12 11Z" fill="#E5F7F0"/>
+                                <path d="M12 13C12 9.5 8.5 7 5 8C5 11.5 7.5 14 12 13Z" fill="#E5F7F0"/>
+                            </svg>
+                        </div>
+                        <span class="card-badge text-[11px] font-cute font-medium px-3 py-1 rounded-full bg-white text-mintDark border border-mintDark/35">Tap aku</span>
+                    </div>
+                    <h3 class="font-cute text-xl font-medium text-cocoa">Jadi diri sendiri apa adanya</h3>
+                    <p class="card-short text-sm text-cocoaLight mt-1.5">Nggak perlu jaim atau pura-pura...</p>
+                    <p class="card-detail hidden text-sm text-cocoa mt-2 pt-2.5 border-t border-mintDark/25 leading-relaxed">
+                        Rehan suka banget pas Wiyin lagi antusias cerita, lagi manja dikit, atau bahkan pas lagi bengong. Versi asli kamu udah paling pas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mood Booster buat Wiyin (Interactive Capsule Dispenser / Mood Picker) -->
+    <section id="kapsul" class="py-20 px-5">
+        <div class="max-w-2xl mx-auto bg-white rounded-[32px] border-2 border-blushBorder p-7 sm:p-11 shadow-[0_14px_34px_-10px_rgba(255,158,181,0.25)] text-center relative overflow-hidden">
+            
+            <!-- Hiasan Sudut -->
+            <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-butter/60 pointer-events-none"></div>
+            <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-blushSoft/70 pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blushSoft text-blush font-cute text-xs font-medium mb-2">
+                    02 • Mood Booster
+                </span>
+                <h2 class="font-cute text-3xl sm:text-4xl font-semibold text-cocoa">Kapsul Pesan buat Wiyin</h2>
+                <p class="text-xs sm:text-sm text-cocoaLight mt-2 max-w-md mx-auto">
+                    Pilih suasana hati kamu sekarang, atau pencet tombol kapsul ajaib buat dapet pesan acak dari Rehan!
+                </p>
+
+                <!-- Pilihan Mood -->
+                <div class="flex flex-wrap justify-center gap-2.5 mt-7">
+                    <button onclick="selectMood('capek', event)" id="mood-capek" class="mood-pill btn-squishy px-4 py-2 rounded-full text-xs sm:text-sm font-medium border-2 border-blushBorder bg-cream text-cocoa hover:bg-blushSoft">
+                        Lagi capek
+                    </button>
+                    <button onclick="selectMood('bosen', event)" id="mood-bosen" class="mood-pill btn-squishy px-4 py-2 rounded-full text-xs sm:text-sm font-medium border-2 border-blushBorder bg-cream text-cocoa hover:bg-blushSoft">
+                        Lagi bosen
+                    </button>
+                    <button onclick="selectMood('kangen', event)" id="mood-kangen" class="mood-pill btn-squishy px-4 py-2 rounded-full text-xs sm:text-sm font-medium border-2 border-blushBorder bg-cream text-cocoa hover:bg-blushSoft">
+                        Kangen dikit
+                    </button>
+                    <button onclick="selectMood('seneng', event)" id="mood-seneng" class="mood-pill btn-squishy px-4 py-2 rounded-full text-xs sm:text-sm font-medium border-2 border-blushBorder bg-cream text-cocoa hover:bg-blushSoft">
+                        Lagi seneng
+                    </button>
+                </div>
+
+                <!-- Tombol Gacha Kapsul -->
+                <div class="mt-5">
+                    <button onclick="dispenseRandomCapsule(event)" id="gacha-btn" class="btn-squishy inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-butter border-2 border-butterDark/50 text-cocoa font-cute text-sm font-medium shadow-xs hover:bg-[#ffefba]">
+                        <!-- Mini Capsule SVG -->
+                        <svg class="w-4 h-4 text-blush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)" fill="#FFE8EE"/>
+                            <path d="M9.5 9.5L14.5 14.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Tap buat dapet pesan random</span>
+                    </button>
+                </div>
+
+                <!-- Kotak Isi Pesan Kapsul -->
+                <div id="capsule-card" class="mt-7 bg-cream rounded-3xl p-6 sm:p-8 border-2 border-dashed border-blushBorder min-h-[165px] flex flex-col justify-center items-center transition-all duration-300">
+                    <span id="capsule-tag" class="text-[11px] font-cute uppercase tracking-wider px-3 py-0.5 rounded-full bg-blushSoft text-blush mb-3">
+                        Untuk Wiyin
+                    </span>
+                    <p id="capsule-text" class="font-cute text-lg sm:text-xl text-cocoa leading-relaxed max-w-lg">
+                        "Pilih mood kamu di atas atau pencet tombol kapsulnya ya, Yin. Ada pesan kecil dari Rehan di dalemnya."
+                    </p>
+                    <span class="text-xs text-cocoaLight mt-4 font-medium">— Rehan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Hal-Hal Kecil yang Rehan Suka (Interactive Sticker Board) -->
+    <section id="stiker" class="py-20 px-5 max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-mint text-mintDark font-cute text-xs font-medium mb-2">
+                03 • Papan Stiker
+            </span>
+            <h2 class="font-cute text-3xl sm:text-4xl font-semibold text-cocoa">Hal-Hal Kecil yang Rehan Suka</h2>
+            <p class="text-xs sm:text-sm text-cocoaLight mt-2">Coba tap tiap stiker di bawah buat kasih stempel gemas!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Stiker 1 -->
+            <button onclick="stampSticker(this, event)" class="sticker-item btn-squishy text-left bg-white border-2 border-blushBorder/80 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-xs hover:border-blush">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-blushSoft flex items-center justify-center shrink-0 text-blush font-cute font-bold text-base">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="font-cute text-base sm:text-lg font-medium text-cocoa">Dengerin cerita random kamu</h3>
+                        <p class="text-xs text-cocoaLight mt-0.5">Dari hal penting sampai hal receh seharian</p>
+                    </div>
+                </div>
+                <div class="stamp-slot w-8 h-8 rounded-full border-2 border-dashed border-blushBorder flex items-center justify-center shrink-0 transition-all">
+                    <svg class="stamp-icon w-5 h-5 text-blush hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Stiker 2 -->
+            <button onclick="stampSticker(this, event)" class="sticker-item btn-squishy text-left bg-white border-2 border-blushBorder/80 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-xs hover:border-blush">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-butter flex items-center justify-center shrink-0 text-butterDark font-cute font-bold text-base">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="font-cute text-base sm:text-lg font-medium text-cocoa">Ngabarin hal-hal sepele</h3>
+                        <p class="text-xs text-cocoaLight mt-0.5">Lagi makan apa atau baru ketemu kucing di jalan</p>
+                    </div>
+                </div>
+                <div class="stamp-slot w-8 h-8 rounded-full border-2 border-dashed border-blushBorder flex items-center justify-center shrink-0 transition-all">
+                    <svg class="stamp-icon w-5 h-5 text-blush hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Stiker 3 -->
+            <button onclick="stampSticker(this, event)" class="sticker-item btn-squishy text-left bg-white border-2 border-blushBorder/80 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-xs hover:border-blush">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-lavender flex items-center justify-center shrink-0 text-lavenderDark font-cute font-bold text-base">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="font-cute text-base sm:text-lg font-medium text-cocoa">Ketemu walau sebentar</h3>
+                        <p class="text-xs text-cocoaLight mt-0.5">Nggak harus lama, asal sempet lihat kamu</p>
+                    </div>
+                </div>
+                <div class="stamp-slot w-8 h-8 rounded-full border-2 border-dashed border-blushBorder flex items-center justify-center shrink-0 transition-all">
+                    <svg class="stamp-icon w-5 h-5 text-blush hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Stiker 4 -->
+            <button onclick="stampSticker(this, event)" class="sticker-item btn-squishy text-left bg-white border-2 border-blushBorder/80 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-xs hover:border-blush">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-mint flex items-center justify-center shrink-0 text-mintDark font-cute font-bold text-base">
+                        04
+                    </div>
+                    <div>
+                        <h3 class="font-cute text-base sm:text-lg font-medium text-cocoa">Lihat kamu senyum</h3>
+                        <p class="text-xs text-cocoaLight mt-0.5">Apalagi pas kamu lagi salting tipis-tipis</p>
+                    </div>
+                </div>
+                <div class="stamp-slot w-8 h-8 rounded-full border-2 border-dashed border-blushBorder flex items-center justify-center shrink-0 transition-all">
+                    <svg class="stamp-icon w-5 h-5 text-blush hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Ending ("Boleh nitip satu hal?") -->
+    <section id="nitip" class="py-20 px-5 max-w-xl mx-auto text-center">
+        <div class="bg-gradient-to-b from-white to-blushSoft/45 rounded-[34px] p-8 sm:p-11 border-2 border-blushBorder shadow-[0_14px_36px_-10px_rgba(255,158,181,0.28)]">
+            
+            <span class="inline-block px-3.5 py-1 rounded-full bg-butter text-butterDark font-cute text-xs font-medium mb-3">
+                04 • Penutup
+            </span>
+            <h2 class="font-cute text-3xl sm:text-4xl font-semibold text-cocoa">Boleh nitip satu hal?</h2>
+            
+            <p class="text-sm sm:text-base text-cocoaLight leading-relaxed mt-4">
+                Jangan lupa jaga kesehatan, makan yang teratur, dan jangan keseringan begadang ya, <strong class="text-cocoa font-semibold">Wiyin</strong>. Kalau ada apa-apa, cerita aja ke Rehan.
+            </p>
+
+            <!-- Dua Tombol Balasan Gemas -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
+                <button onclick="chooseReply('siap', event)" class="btn-squishy px-6 py-3.5 rounded-full bg-blush text-white font-cute font-medium text-sm sm:text-base shadow-[0_5px_0_#E07A94] hover:bg-[#ff8da8]">
+                    Siap, Rehan! 🤍
+                </button>
+                <button onclick="chooseReply('kangen', event)" class="btn-squishy px-6 py-3.5 rounded-full bg-white text-cocoa font-cute font-medium text-sm sm:text-base border-2 border-blushBorder hover:border-blush">
+                    Kangen juga nih 👀
+                </button>
+            </div>
+
+            <!-- Box Balasan Siap Salin -->
+            <div id="reply-result" class="hidden mt-7 pt-6 border-t-2 border-dashed border-blushBorder">
+                <p id="reply-headline" class="font-cute text-lg sm:text-xl text-cocoa leading-snug"></p>
+                
+                <div class="mt-4 bg-white rounded-2xl p-3.5 border border-blushBorder flex items-center justify-between gap-3 text-left">
+                    <span id="wa-preview-text" class="text-xs sm:text-sm text-cocoaLight truncate"></span>
+                    <button onclick="copyToWhatsApp(event)" class="btn-squishy shrink-0 px-4 py-2 rounded-xl bg-blushSoft text-blush font-cute text-xs font-semibold hover:bg-blush hover:text-white transition-colors">
+                        Salin Chat
+                    </button>
+                </div>
+                <p id="copy-toast" class="text-xs font-medium text-mintDark mt-2.5 opacity-0 transition-opacity duration-300">
+                    Yeay, udah kesalin! Tinggal paste di WhatsApp Rehan ya, Yin ✨
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-5 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-blushBorder/60 text-xs text-cocoaLight">
+            <span>Dibikin pelan-pelan sama <strong class="text-cocoa">Rehan</strong> buat <strong class="text-blush">Wiyin</strong></span>
+            <span>•</span>
+            <span>2026</span>
+        </div>
+    </footer>
+
+    <script>
+        // State suara efek pop (Aktif default dengan volume lembut)
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playPop(freq = 480) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + 0.09);
+
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.11);
+            } catch (e) {
+                // Abaikan jika browser memblokir audio
+            }
+        }
+
+        function toggleSound(e) {
+            soundEnabled = !soundEnabled;
+            const label = document.getElementById('sound-label');
+            const iconOn = document.getElementById('sound-icon-on');
+            const iconOff = document.getElementById('sound-icon-off');
+
+            if (soundEnabled) {
+                label.textContent = 'Pop: On';
+                iconOn.classList.remove('hidden');
+                iconOff.classList.add('hidden');
+                playPop(560);
+            } else {
+                label.textContent = 'Pop: Off';
+                iconOn.classList.add('hidden');
+                iconOff.classList.remove('hidden');
+            }
+        }
+
+        // Efek partikel sparkle & hati pastel saat diklik
+        function burstSparkles(e) {
+            const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+            const y = e && e.clientY ? e.clientY : window.innerHeight / 2;
+            const shapes = ['♥', '✦', '★', '✿'];
+            const colors = ['#FF9EB5', '#FFD166', '#9A82D9', '#57B894'];
+
+            for (let i = 0; i < 10; i++) {
+                const el = document.createElement('span');
+                el.className = 'mini-spark font-cute text-sm font-bold';
+                el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+
+                const angle = (Math.PI * 2 * i) / 10 + (Math.random() * 0.4);
+                const dist = 45 + Math.random() * 55;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * dist - 15 + 'px');
+                el.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 860);
+            }
+        }
+
+        // Animasi masuk hero
+        window.addEventListener('DOMContentLoaded', () => {
+            const hero = document.getElementById('hero-content');
+            setTimeout(() => {
+                hero.classList.remove('opacity-0', 'translate-y-4');
+            }, 120);
+        });
+
+        // Toggle Kartu "Kenapa Wiyin Gemesin?"
+        function flipCuteCard(card, e) {
+            playPop(500);
+            const detail = card.querySelector('.card-detail');
+            const badge = card.querySelector('.card-badge');
+            const isOpening = detail.classList.contains('hidden');
+
+            card.classList.remove('animate-wiggle');
+            void card.offsetWidth;
+            card.classList.add('animate-wiggle');
+
+            if (isOpening) {
+                detail.classList.remove('hidden');
+                badge.textContent = 'Terbuka ✨';
+                burstSparkles(e);
+            } else {
+                detail.classList.add('hidden');
+                badge.textContent = 'Tap aku';
+            }
+        }
+
+        // Data Pesan Kapsul Mood
+        const moodMessages = {
+            capek: {
+                tag: 'Buat Wiyin yang lagi capek',
+                text: '"Istirahat sebentar ya, Yin. Tarik napas pelan, minum air putih, dan nggak usah dipaksa kalau emang udah lelah. Kamu udah hebat banget hari ini."'
+            },
+            bosen: {
+                tag: 'Buat Wiyin yang lagi bosen',
+                text: '"Kalau lagi gabut, chat Rehan aja. Mau bahas makanan enak, ngomongin hal random, atau ngajak jalan sebentar juga ayo!"'
+            },
+            kangen: {
+                tag: 'Buat Wiyin yang kangen dikit',
+                text: '"Nggak usah dikit-dikit, bilangnya kangen banyak aja biar sekalian kita atur waktu ketemu. Rehan juga kangen soalnya."'
+            },
+            seneng: {
+                tag: 'Buat Wiyin yang lagi seneng',
+                text: '"Ikut seneng dengernya! Semoga mood bagusnya awet seharian ya, Yin. Jangan lupa ceritain ke Rehan apa yang bikin kamu happy hari ini."'
+            }
+        };
+
+        const randomCapsules = [
+            { tag: 'Kapsul #01', text: '"Jangan lupa senyum hari ini ya, Wiyin. Soalnya senyum kamu tuh obat capek paling ampuh buat Rehan."' },
+            { tag: 'Kapsul #02', text: '"Kalau lagi bingung mau makan apa, kabarin Rehan. Nanti kita cari bareng daripada kamu telat makan."' },
+            { tag: 'Kapsul #03', text: '"Makasih ya udah selalu sabar dan asik diajak ngobrol apa aja. Bersyukur banget bisa kenal deket sama Wyn."' },
+            { tag: 'Kapsul #04', text: '"Reminder kecil: kamu nggak harus selalu sempurna kok. Jadi Wiyin yang apa adanya aja udah lebih dari cukup."' },
+            { tag: 'Kapsul #05', text: '"Kapan-kapan kita jajan es krim atau ngopi santai lagi yuk. Tinggal bilang aja kamu luangnya kapan."' }
+        ];
+
+        function updateCapsuleDisplay(tag, text) {
+            const card = document.getElementById('capsule-card');
+            card.style.transform = 'scale(0.96)';
+            card.style.opacity = '0.6';
+
+            setTimeout(() => {
+                document.getElementById('capsule-tag').textContent = tag;
+                document.getElementById('capsule-text').textContent = text;
+                card.style.transform = 'scale(1)';
+                card.style.opacity = '1';
+            }, 160);
+        }
+
+        function selectMood(moodKey, e) {
+            playPop(540);
+            burstSparkles(e);
+
+            document.querySelectorAll('.mood-pill').forEach(btn => {
+                btn.classList.remove('bg-blush', 'text-white', 'border-blush');
+                btn.classList.add('bg-cream', 'text-cocoa', 'border-blushBorder');
+            });
+
+            const activeBtn = document.getElementById('mood-' + moodKey);
+            activeBtn.classList.remove('bg-cream', 'text-cocoa', 'border-blushBorder');
+            activeBtn.classList.add('bg-blush', 'text-white', 'border-blush');
+
+            const data = moodMessages[moodKey];
+            updateCapsuleDisplay(data.tag, data.text);
+        }
+
+        let lastRandomIndex = -1;
+        function dispenseRandomCapsule(e) {
+            playPop(620);
+            burstSparkles(e);
+
+            document.querySelectorAll('.mood-pill').forEach(btn => {
+                btn.classList.remove('bg-blush', 'text-white', 'border-blush');
+                btn.classList.add('bg-cream', 'text-cocoa', 'border-blushBorder');
+            });
+
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * randomCapsules.length);
+            } while (idx === lastRandomIndex);
+            lastRandomIndex = idx;
+
+            const item = randomCapsules[idx];
+            updateCapsuleDisplay(item.tag, item.text);
+        }
+
+        // Stempel Stiker Interaktif
+        function stampSticker(btn, e) {
+            const slot = btn.querySelector('.stamp-slot');
+            const icon = btn.querySelector('.stamp-icon');
+            const isStamped = !icon.classList.contains('hidden');
+
+            if (!isStamped) {
+                playPop(580);
+                burstSparkles(e);
+                icon.classList.remove('hidden');
+                slot.classList.remove('border-dashed', 'border-blushBorder');
+                slot.classList.add('bg-blushSoft', 'border-blush', 'scale-110');
+                btn.classList.add('bg-blushSoft/25', 'border-blush');
+            } else {
+                playPop(400);
+                icon.classList.add('hidden');
+                slot.classList.add('border-dashed', 'border-blushBorder');
+                slot.classList.remove('bg-blushSoft', 'border-blush', 'scale-110');
+                btn.classList.remove('bg-blushSoft/25', 'border-blush');
+            }
+        }
+
+        // Penutup: Pilihan Balasan ke WhatsApp
+        let currentReplyMessage = '';
+
+        function chooseReply(type, e) {
+            playPop(640);
+            burstSparkles(e);
+
+            const resultBox = document.getElementById('reply-result');
+            const headline = document.getElementById('reply-headline');
+            const preview = document.getElementById('wa-preview-text');
+            const toast = document.getElementById('copy-toast');
+
+            toast.classList.add('opacity-0');
+            resultBox.classList.remove('hidden');
+
+            if (type === 'siap') {
+                headline.textContent = '"Pintar! Janji ya dijaga kesehatannya, Wiyin 🤍"';
+                currentReplyMessage = 'Siap Rehan! Aku udah baca web imutnya, makasih ya 🤍';
+            } else {
+                headline.textContent = '"Kode diterima! Sini langsung chat Rehan sekarang 👀"';
+                currentReplyMessage = 'Han, aku udah baca webnya. Kangen juga nih, kapan ketemu? 👀';
+            }
+
+            preview.textContent = currentReplyMessage;
+        }
+
+        function copyToWhatsApp(e) {
+            if (!currentReplyMessage) return;
+            playPop(680);
+            burstSparkles(e);
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = currentReplyMessage;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('opacity-0');
+        }
+    </script>
+</body>
+</html>
