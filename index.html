@@ -110,6 +110,38 @@
                 transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
             }
         }
+
+        /* Animasi Pop-up Love Besar Putih (3x Tap Maskot) */
+        @keyframes bigWhiteLovePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.2) translateY(24px) rotate(-8deg);
+            }
+            55% {
+                opacity: 1;
+                transform: scale(1.08) translateY(-6px) rotate(3deg);
+            }
+            78% {
+                transform: scale(0.97) translateY(0px) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0px) rotate(0deg);
+            }
+        }
+
+        @keyframes bigWhiteLoveFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.03); }
+        }
+
+        .animate-big-love-enter {
+            animation: bigWhiteLovePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-big-love-idle {
+            animation: bigWhiteLoveFloat 2.8s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="text-cocoa font-sans antialiased selection:bg-blushSoft selection:text-cocoa overflow-x-hidden">
@@ -166,8 +198,8 @@
 
             <!-- Ilustrasi SVG Maskot Amplop Beruang Lucu -->
             <div class="flex justify-center py-2">
-                <div onclick="burstSparkles(event); playPop(520);" class="cursor-pointer animate-float relative group" title="Klik aku!">
-                    <svg class="w-40 h-36 sm:w-44 sm:h-40 drop-shadow-[0_10px_18px_rgba(255,158,181,0.28)]" viewBox="0 0 180 160" fill="none">
+                <div id="hero-mascot" onclick="handleMascotTap(event)" class="cursor-pointer animate-float relative group select-none" title="Tap aku 3 kali!">
+                    <svg id="hero-mascot-svg" class="w-40 h-36 sm:w-44 sm:h-40 drop-shadow-[0_10px_18px_rgba(255,158,181,0.28)] transition-transform duration-200" viewBox="0 0 180 160" fill="none">
                         <!-- Bintang dekorasi sekitar -->
                         <path class="animate-sparkle" d="M24 34L26.5 41.5L34 44L26.5 46.5L24 54L21.5 46.5L14 44L21.5 41.5L24 34Z" fill="#FFD166"/>
                         <path class="animate-sparkle" style="animation-delay: 0.8s;" d="M156 28L158 34L164 36L158 38L156 44L154 38L148 36L154 34L156 28Z" fill="#FF9EB5"/>
@@ -198,7 +230,67 @@
                         <!-- Segel Hati di Tengah Amplop -->
                         <path d="M90 118C90 118 76 109 76 100.5C76 96.5 79.2 93.5 83 93.5C86 93.5 88.5 95.3 90 97.5C91.5 95.3 94 93.5 97 93.5C100.8 93.5 104 96.5 104 100.5C104 109 90 118 90 118Z" fill="#FF85A1" stroke="#4A3F42" stroke-width="2.5" stroke-linejoin="round"/>
                     </svg>
-                    <span class="block text-[11px] font-medium text-cocoaLight/80 mt-1 group-hover:text-blush transition-colors">(coba tap amplopnya!)</span>
+                    <span id="mascot-hint" class="block text-[11px] font-medium text-cocoaLight/85 mt-1 group-hover:text-blush transition-colors">(coba tap amplopnya 3 kali!)</span>
+                </div>
+            </div>
+
+            <!-- Modal / Overlay Love Gedeee Warna Putih (Muncul saat maskot di-tap 3 kali) -->
+            <div id="big-white-love-overlay" onclick="closeBigWhiteLove(event)" class="fixed inset-0 z-50 hidden items-center justify-center px-4 bg-[#4A3F42]/25 backdrop-blur-[3px] transition-opacity duration-300">
+                <div id="big-white-love-box" onclick="event.stopPropagation(); burstWhiteHearts(event); playSweetChime();" class="relative flex flex-col items-center text-center cursor-pointer select-none max-w-sm w-full">
+                    
+                    <!-- Dekorasi Kilauan Pastel di Sekitar Lope Putih -->
+                    <svg class="w-64 h-60 sm:w-72 sm:h-68 animate-big-love-idle drop-shadow-[0_16px_32px_rgba(255,158,181,0.55)]" viewBox="0 0 260 240" fill="none">
+                        <defs>
+                            <!-- Soft Glow putih + pink tipis agar lope putih terlihat jelas & empuk -->
+                            <filter id="whiteHeartGlow" x="-25%" y="-25%" width="150%" height="150%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#FFFFFF" flood-opacity="0.95"/>
+                                <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#FF9EB5" flood-opacity="0.45"/>
+                            </filter>
+                            <linearGradient id="pureWhitePuffy" x1="130" y1="32" x2="130" y2="210" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="78%" stop-color="#FFFDFD"/>
+                                <stop offset="100%" stop-color="#FFF2F6"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Kilauan Bintang Kecil -->
+                        <path class="animate-sparkle" d="M36 44L39.5 54.5L50 58L39.5 61.5L36 72L32.5 61.5L22 58L32.5 54.5L36 44Z" fill="#FFFFFF"/>
+                        <path class="animate-sparkle" style="animation-delay: 0.5s;" d="M224 42L227 51L236 54L227 57L224 66L221 57L212 54L221 51L224 42Z" fill="#FFD166"/>
+                        <circle cx="44" cy="176" r="5" fill="#FFFFFF" opacity="0.9"/>
+                        <circle cx="218" cy="172" r="6" fill="#FFE8EE"/>
+
+                        <!-- Bentuk Lope / Love Gedeee Warna Putih -->
+                        <path filter="url(#whiteHeartGlow)"
+                              d="M130 206C130 206 32 144 32 82C32 51.5 56 28 85.5 28C105.5 28 122 39 130 54.5C138 39 154.5 28 174.5 28C204 28 228 51.5 228 82C228 144 130 206 130 206Z"
+                              fill="url(#pureWhitePuffy)"
+                              stroke="#FFD1DD"
+                              stroke-width="3.5"
+                              stroke-linejoin="round"/>
+
+                        <!-- Highlight Kilau Menggemaskan di Bagian Atas Kiri Lope Putih -->
+                        <path d="M62 64C66 51 78 44 90 45" stroke="#FFE8EE" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+                        <circle cx="56" cy="78" r="3.5" fill="#FFE8EE" opacity="0.85"/>
+
+                        <!-- Wajah Imut Tipis di Tengah Lope Putih -->
+                        <circle cx="108" cy="108" r="3.5" fill="#4A3F42"/>
+                        <circle cx="152" cy="108" r="3.5" fill="#4A3F42"/>
+                        <ellipse cx="96" cy="116" rx="6.5" ry="3.8" fill="#FFD1DD"/>
+                        <ellipse cx="164" cy="116" rx="6.5" ry="3.8" fill="#FFD1DD"/>
+                        <path d="M123 114C123 117.5 126.5 119 130 116.2C133.5 119 137 117.5 137 114" stroke="#4A3F42" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Pesan Manis di Bawah Lope Putih -->
+                    <div class="bg-white/95 backdrop-blur-md px-6 py-4 rounded-3xl border-2 border-blushBorder shadow-lg -mt-3">
+                        <p class="font-cute text-lg sm:text-xl font-semibold text-cocoa">
+                            Lope putih gedeee buat Wiyin! 🤍
+                        </p>
+                        <p class="text-xs sm:text-sm text-cocoaLight mt-1">
+                            Makasih udah selalu jadi favoritnya Rehan.
+                        </p>
+                        <button onclick="closeBigWhiteLove(event)" class="btn-squishy mt-3.5 px-5 py-1.5 rounded-full bg-blushSoft text-blush font-cute text-xs font-semibold border border-blushBorder hover:bg-blush hover:text-white transition-colors">
+                            Simpan lope-nya ✨
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -598,6 +690,123 @@
                 hero.classList.remove('opacity-0', 'translate-y-4');
             }, 120);
         });
+
+        // Counter & Interaksi Maskot Stiker Halaman Awal (3x Tap -> Muncul Love Gedeee Putih)
+        let mascotTapCount = 0;
+        let mascotResetTimer = null;
+
+        function playSweetChime() {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6 manis
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const startTime = audioCtx.currentTime + idx * 0.075;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.085, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.36);
+                });
+            } catch (e) {
+                // Abaikan jika audio tidak didukung
+            }
+        }
+
+        function burstWhiteHearts(e) {
+            const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+            const y = e && e.clientY ? e.clientY : window.innerHeight / 2;
+            const items = ['🤍', '♡', '✦', '🤍'];
+
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('span');
+                el.className = 'mini-spark font-cute text-base sm:text-lg font-bold drop-shadow-sm';
+                el.textContent = items[i % items.length];
+                el.style.color = '#FFFFFF';
+                el.style.textShadow = '0 2px 8px rgba(255, 158, 181, 0.85)';
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+
+                const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.3);
+                const dist = 65 + Math.random() * 75;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * dist - 20 + 'px');
+                el.style.setProperty('--rot', (Math.random() * 140 - 70) + 'deg');
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 860);
+            }
+        }
+
+        function handleMascotTap(e) {
+            mascotTapCount++;
+            clearTimeout(mascotResetTimer);
+
+            const svg = document.getElementById('hero-mascot-svg');
+            const hint = document.getElementById('mascot-hint');
+
+            // Efek membal lucu tiap kali di-tap
+            svg.style.transform = `scale(${1 + mascotTapCount * 0.08}) rotate(${mascotTapCount % 2 === 0 ? 5 : -5}deg)`;
+            setTimeout(() => {
+                svg.style.transform = 'scale(1) rotate(0deg)';
+            }, 180);
+
+            if (mascotTapCount === 1) {
+                playPop(480);
+                burstSparkles(e);
+                hint.textContent = '1/3 — tap 2 kali lagi ya, Yin!';
+            } else if (mascotTapCount === 2) {
+                playPop(580);
+                burstSparkles(e);
+                hint.textContent = '2/3 — sekali lagi!! 👀';
+            } else if (mascotTapCount >= 3) {
+                mascotTapCount = 0;
+                hint.textContent = '(coba tap amplopnya 3 kali!)';
+                showBigWhiteLove(e);
+                return;
+            }
+
+            // Reset hitungan jika berhenti nge-tap selama 2.5 detik
+            mascotResetTimer = setTimeout(() => {
+                mascotTapCount = 0;
+                hint.textContent = '(coba tap amplopnya 3 kali!)';
+            }, 2500);
+        }
+
+        function showBigWhiteLove(e) {
+            playSweetChime();
+            burstWhiteHearts(e);
+
+            const overlay = document.getElementById('big-white-love-overlay');
+            const box = document.getElementById('big-white-love-box');
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            box.classList.remove('animate-big-love-enter');
+            void box.offsetWidth;
+            box.classList.add('animate-big-love-enter');
+        }
+
+        function closeBigWhiteLove(e) {
+            if (e) e.stopPropagation();
+            playPop(440);
+            const overlay = document.getElementById('big-white-love-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
 
         // Toggle Kartu "Kenapa Wiyin Gemesin?"
         function flipCuteCard(card, e) {
